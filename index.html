@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="4y2bTntI7J-SrLF_9T9B16chNJIndBNPH7B7q7GnviI" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>yoyo بلايستيشن</title>
+<meta name="claude:search" content="موقع عربي لمحل بلايستيشن اسمه yoyo بخلفية أزرق متدرج لأسود. الزائر يحجز جهاز للعب أو يطلب تنزيل ألعاب أو تعديل وصيانة جهازه عن طريق واتساب.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f2f6ff;--mute:#a9bbe0;--blue:#0a2a8c;--glow:#35c8ff;--line:#35508f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:#000}
+body{font-family:Tajawal,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--blue),#051442 45%,#000);line-height:1.7;min-height:100vh}
+main{max-width:640px;margin:auto;padding:24px 20px 48px}
+h1,h2,.logo{font-family:'Baloo Bhaijaan 2',sans-serif;line-height:1.3}
+.logo{font-size:5.5rem;font-weight:800;direction:ltr;text-align:center;text-shadow:0 0 32px var(--glow)}
+header p{text-align:center;color:var(--mute);font-size:1.15rem}
+h2{font-size:1.5rem;margin:40px 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tabs button{min-height:72px}
+button,input,select,textarea{font:inherit;color:var(--ink);background:#06123a;border:2px solid var(--line);border-radius:14px;padding:10px 12px;width:100%}
+button{cursor:pointer;font-weight:700}
+.tabs button[aria-pressed=true]{border-color:var(--glow);background:#0d3aa8;box-shadow:0 0 18px #35c8ff66}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+label{display:block;margin-top:14px;font-weight:700}
+.send{margin-top:20px;background:var(--glow);border-color:var(--glow);color:#00102e;font-size:1.15rem}
+#msg{margin-top:12px;color:var(--mute)}
+#msg a{color:var(--glow)}
+[hidden]{display:none}
+.prices{list-style:none;padding:0}
+.prices li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.prices b{color:var(--glow)}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">yoyo</div><p>احجز جهازك والعب، أو سيب جهازك علينا</p></header>
+<h2>الأسعار</h2>
+<ul class="prices">
+<li><span>ساعة لعب</span><b>20 جنيه</b></li>
+<li><span>ماتش كورة 15 دقيقة</span><b>10 جنيه</b></li>
+</ul>
+<h2>محتاج إيه؟</h2>
+<div class="tabs">
+<button type="button" aria-pressed="true" data-s="حجز جهاز للعب">احجز جهاز</button>
+<button type="button" aria-pressed="false" data-s="تنزيل ألعاب">تنزيل ألعاب</button>
+<button type="button" aria-pressed="false" data-s="تعديل وصيانة">تعديل وصيانة</button>
+</div>
+<form id="f">
+<label>اسمك<input id="name" required></label>
+<label>رقم موبايلك<input id="phone" type="tel" inputmode="tel" required></label>
+<label>الجهاز<select id="dev"><option>PS5</option><option>PS4</option><option>PS3</option></select></label>
+<div id="book">
+<label>اليوم<input id="date" type="date"></label>
+<label>الساعة<input id="time" type="time"></label>
+<label>المدة<select id="dur"><option>ماتش كورة 15 دقيقة (10 جنيه)</option><option selected>ساعة</option><option>ساعتين</option><option>3 ساعات</option></select></label>
+</div>
+<label id="notes" hidden>اكتب الألعاب أو المشكلة<textarea id="txt" rows="3"></textarea></label>
+<button class="send">ابعت الطلب على واتساب</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<script>
+const SHOP="201023091198";
+const $=id=>document.getElementById(id);
+let service="حجز جهاز للعب";
+function setBook(on){$("book").hidden=!on;$("notes").hidden=on;$("date").required=$("time").required=on}
+setBook(true);
+const d=new Date();$("date").min=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+document.querySelectorAll(".tabs button").forEach((b,i,all)=>b.onclick=()=>{all.forEach(x=>x.setAttribute("aria-pressed",x===b));service=b.dataset.s;setBook(i===0);$("msg").textContent=""});
+$("f").onsubmit=e=>{e.preventDefault();
+const lines=["طلب جديد: "+service,"الاسم: "+$("name").value,"الموبايل: "+$("phone").value,"الجهاز: "+$("dev").value];
+if($("book").hidden)lines.push("التفاصيل: "+$("txt").value);else lines.push("الميعاد: "+$("date").value+" "+$("time").value,"المدة: "+$("dur").value);
+const url="https://wa.me/"+SHOP+"?text="+encodeURIComponent(lines.join("\n"));
+const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent="افتح واتساب من هنا";
+$("msg").textContent="طلبك جاهز. دوس إرسال في واتساب عشان يوصلنا. لو مافتحش: ";$("msg").append(a);window.open(url,"_blank","noopener")};
+</script>
+</body>
+</html>
